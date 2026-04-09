@@ -34,6 +34,7 @@
             button3 = new Button();
             button4 = new Button();
             button1 = new Button();
+            button5 = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -87,11 +88,22 @@
             button1.UseVisualStyleBackColor = true;
             button1.Click += button1_Click;
             // 
+            // button5
+            // 
+            button5.Location = new Point(525, 351);
+            button5.Name = "button5";
+            button5.Size = new Size(166, 55);
+            button5.TabIndex = 6;
+            button5.Text = "Serializacja do XML";
+            button5.UseVisualStyleBackColor = true;
+            button5.Click += button5_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(992, 450);
+            Controls.Add(button5);
             Controls.Add(button1);
             Controls.Add(button4);
             Controls.Add(button3);
@@ -110,5 +122,6 @@
         private Button button3;
         private Button button4;
         private Button button1;
+        private Button button5;
     }
 }

@@ -92,9 +92,9 @@
             // 
             button5.Location = new Point(525, 351);
             button5.Name = "button5";
-            button5.Size = new Size(166, 55);
+            button5.Size = new Size(184, 55);
             button5.TabIndex = 6;
-            button5.Text = "Serializacja do XML";
+            button5.Text = "Zapis do .XML";
             button5.UseVisualStyleBackColor = true;
             button5.Click += button5_Click;
             // 

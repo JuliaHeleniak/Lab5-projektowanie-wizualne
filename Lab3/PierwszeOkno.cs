@@ -5,6 +5,7 @@ using System.Windows.Forms;
 using System.Data;
 using System.Drawing;
 using System.IO;
+using System.Text.Json;
 
 namespace Lab3
 {
@@ -69,7 +70,7 @@ namespace Lab3
         }
         private void ExportToCSV(DataGridView dataGridView, string filePath)
         {
-            
+
             string csvContent = "ID, Imie, Nazwisko, Wiek, Stanowisko" + Environment.NewLine;
             foreach (DataGridViewRow row in dataGridView.Rows)
             {
@@ -81,7 +82,7 @@ namespace Lab3
             File.WriteAllText(filePath, csvContent);
         }
 
-        private void button3_Click(object sender, EventArgs e) 
+        private void button3_Click(object sender, EventArgs e)
         {
             SaveFileDialog saveFileDialog1 = new SaveFileDialog();
             saveFileDialog1.Filter = "Pliki CSV (*.csv)|*.csv|Wszystkie pliki (*.*)|*.*";
@@ -118,10 +119,35 @@ namespace Lab3
         {
             OpenFileDialog openFileDialog1 = new OpenFileDialog();
             openFileDialog1.Filter = "Pliki CSV (*.csv)|*.csv|Wszystkie pliki (*.*)|*.*";
-    
+
             if (openFileDialog1.ShowDialog() == DialogResult.OK)
             {
                 LoadCSVToDataGridView(openFileDialog1.FileName);
+            }
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            List<Osoba> listaOsob = new List<Osoba>();
+
+            foreach (DataRow row in dataTable.Rows)
+            {
+                listaOsob.Add(new Osoba(
+                    Convert.ToInt32(row["ID"]),
+                    row["Imie"].ToString(),
+                    row["Nazwisko"].ToString(),
+                    Convert.ToInt32(row["Wiek"]),
+                    row["Stanowisko"].ToString()
+                ));
+            }
+            SaveFileDialog sfd = new SaveFileDialog();
+            sfd.Filter = "Pliki JSON (*.json)|*.json";
+
+            if (sfd.ShowDialog() == DialogResult.OK)
+            {
+                string jsonString = JsonSerializer.Serialize(listaOsob);
+                File.WriteAllText(sfd.FileName, jsonString);
+                MessageBox.Show("Dane zosta³y pomyœlnie zapisane w formacie JSON.");
             }
         }
     }

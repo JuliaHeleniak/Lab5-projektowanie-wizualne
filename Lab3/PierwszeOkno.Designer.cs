@@ -34,6 +34,7 @@
             button3 = new Button();
             button4 = new Button();
             button1 = new Button();
+            button6 = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -87,11 +88,22 @@
             button1.UseVisualStyleBackColor = true;
             button1.Click += button1_Click;
             // 
+            // button6
+            // 
+            button6.Location = new Point(742, 351);
+            button6.Name = "button6";
+            button6.Size = new Size(184, 55);
+            button6.TabIndex = 6;
+            button6.Text = "Serializacja do JSON";
+            button6.UseVisualStyleBackColor = true;
+            button6.Click += button6_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(992, 450);
+            Controls.Add(button6);
             Controls.Add(button1);
             Controls.Add(button4);
             Controls.Add(button3);
@@ -110,5 +122,6 @@
         private Button button3;
         private Button button4;
         private Button button1;
+        private Button button6;
     }
 }

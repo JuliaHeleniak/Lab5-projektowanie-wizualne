@@ -94,7 +94,7 @@
             button6.Name = "button6";
             button6.Size = new Size(184, 55);
             button6.TabIndex = 6;
-            button6.Text = "Serializacja do JSON";
+            button6.Text = "Zapis do .JSON";
             button6.UseVisualStyleBackColor = true;
             button6.Click += button6_Click;
             // 
